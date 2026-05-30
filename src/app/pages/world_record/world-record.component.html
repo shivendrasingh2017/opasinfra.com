@@ -1,0 +1,66 @@
+<section class="world-records-hero" aria-label="Opas Bizz World Records">
+  <img [src]="bannerImage" width="1600" height="520"
+    alt="Opas Bizz Pvt Ltd world record celebration banner"
+    class="world-records-banner"
+    decoding="async"
+    loading="eager"
+  />
+  <!-- <div class="hero-content">
+    <h1>World Records</h1>
+    <p>Celebrating the milestones that made history at Opasbizz Infratech Pvt. Ltd.</p>
+  </div> -->
+</section>
+
+<section class="records-list" aria-label="List of world record achievements">
+  <div class="record-card"
+    *ngFor="let record of records"
+    tabindex="0"
+    role="button"
+    [attr.aria-label]="'Read more about ' + record.title"
+    (click)="openRecord(record)"
+    (keyup.enter)="openRecord(record)">
+    <img [src]="record.image" width="320" height="200"
+      [alt]="record.title + ' by ' + record.company + ' in ' + record.location"
+      loading="lazy"
+      decoding="async"
+      class="record-thumb"
+    />
+    <div class="record-info">
+      <h2>{{ record.title }}</h2>
+      <ul>
+        <li><i class="fa fa-map-marker"></i> <span class="sr-only">Location: </span>{{ record.location }}</li>
+        <li><i class="fa fa-calendar"></i> <span class="sr-only">Year: </span>{{ record.year }}</li>
+        <li><i class="fa fa-trophy"></i> <span class="sr-only">Awarded By: </span>{{ record.awardedBy }}</li>
+        <li><i class="fa fa-building"></i> <span class="sr-only">Company: </span>{{ record.company }}</li>
+      </ul>
+      <p class="record-short-desc">{{ record.description }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Modal/Overlay for record details -->
+<div class="modal-overlay" *ngIf="selectedRecord" (click)="closeRecord()" tabindex="-1">
+  <div class="modal-content" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" [attr.aria-label]="'World Record Details'">
+    <button class="close-btn" (click)="closeRecord()" aria-label="Close details">&times;</button>
+    <div class="modal-gallery">
+      <button class="nav-btn left" (click)="prevImage()" [disabled]="selectedRecord.images.length <= 1" aria-label="Previous image">&#10094;</button>
+      <img [src]="selectedRecord.images[selectedImageIndex]"
+        [alt]="selectedRecord.title + ' image ' + (selectedImageIndex + 1)"
+        loading="eager"
+        decoding="async"
+      />
+      <button class="nav-btn right" (click)="nextImage()" [disabled]="selectedRecord.images.length <= 1" aria-label="Next image">&#10095;</button>
+    </div>
+    <div class="modal-info">
+      <h2>{{ selectedRecord.title }}</h2>
+      <ul>
+        <li><i class="fa fa-map-marker"></i> {{ selectedRecord.location }}</li>
+        <li><i class="fa fa-calendar"></i> {{ selectedRecord.year }}</li>
+        <li><i class="fa fa-trophy"></i> {{ selectedRecord.awardedBy }}</li>
+        <li><i class="fa fa-building"></i> {{ selectedRecord.company }}</li>
+      </ul>
+      <p>{{ selectedRecord.description }}</p>
+      <p class="modal-date">Awarded on: {{ selectedRecord.date | date:'longDate' }}</p>
+    </div>
+  </div>
+</div>

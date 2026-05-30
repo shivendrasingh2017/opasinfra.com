@@ -1,0 +1,284 @@
+:host {
+  display: block;
+  color: #1b1f23;
+}
+
+/* Layout */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 28px);
+  background: #0f1113;
+  color: #e9eef2;
+
+  @media (min-width: 992px) {
+    grid-template-columns: 1.6fr 1fr;
+    align-items: center;
+  }
+}
+
+.hero-media .media-wrapper {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #121518;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  // height: 40px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .35);
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 40px;
+  text-align: center;
+  transition: background .2s ease;
+}
+
+.nav:hover {
+  background: rgba(0, 0, 0, .5);
+}
+
+.nav.prev {
+  left: 10px;
+}
+
+.nav.next {
+  right: 10px;
+}
+
+.thumbs {
+  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.thumb {
+  display: block;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0b0d10;
+  cursor: pointer;
+}
+
+.thumb img {
+  width: 100%;
+  height: 72px;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb.active {
+  border-color: #ffcc00;
+}
+
+.hero-content h1 {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+.hero-sub {
+  margin: 0 0 10px;
+  opacity: .9;
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: 10px 0 12px;
+}
+
+.specs div {
+  background: #171a1d;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.specs dt {
+  font-size: 12px;
+  color: #cfd6dc;
+}
+
+.specs dd {
+  font-weight: 700;
+  margin: 2px 0 0;
+  color: #ffd84d;
+}
+
+.desc {
+  margin: 8px 0 12px;
+  color: #e4e9ee;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tags li {
+  font-size: 12px;
+  color: #111;
+  background: #ffd84d;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 700;
+}
+
+/* Main content */
+.content {
+  padding: clamp(16px, 3vw, 28px);
+  background: #f6f8fa;
+}
+
+.section {
+  max-width: 1200px;
+  margin: 0 auto 28px;
+}
+
+.section h2 {
+  font-size: clamp(18px, 2vw, 24px);
+  margin: 0 0 12px;
+  color: #111;
+}
+
+.details p {
+  margin: 8px 0 18px;
+  color: #333;
+}
+
+.grid-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.grid-gallery figure {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eaeef2;
+  aspect-ratio: 4/3;
+}
+
+.grid-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Map */
+.map-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e3e8ee;
+  background: #fff;
+}
+
+.map-wrap iframe {
+  display: block;
+}
+
+/* Other projects */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e3e8ee;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .08s ease, box-shadow .2s ease;
+}
+
+.card:focus,
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .08);
+}
+
+.cover {
+  position: relative;
+  aspect-ratio: 16/10;
+  background: #eaeef2;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: #111;
+  color: #ffd84d;
+  font-weight: 800;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.info {
+  padding: 12px;
+}
+
+.info h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #111;
+}
+
+.info .loc {
+  margin: 0 0 6px;
+  color: #4b5563;
+  font-size: 13px;
+}
+
+.info .meta {
+  margin: 0;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+/* Accessibility & motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .nav,
+  .card {
+    transition: none;
+  }
+}

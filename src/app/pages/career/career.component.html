@@ -1,0 +1,204 @@
+<!-- HERO -->
+<section class="hero" aria-labelledby="careers-hero-title">
+  <picture>
+    <source
+      srcset="assets/career_images/Diverse Office.jpg 2x, assets/career_images/Diverse Office.jpg 1x"
+      type="image/webp" />
+    <img
+      ngSrc="assets/career_images/Diverse Office.jpg"
+      width="1920"
+      height="720"
+      alt="Diverse global team collaborating in a bright modern office"
+      priority />
+  </picture>
+
+  <div class="hero__content container">
+    <h1 id="careers-hero-title">Build your career on a global stage</h1>
+    <p>
+      Join a diverse, international team creating inclusive digital infrastructure for millions.
+    </p>
+    <a routerLink="/about" class="btn btn--light" [attr.aria-label]="'Learn more about our mission'">
+      Learn more
+    </a>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" [attr.aria-label]="'Company highlights'">
+  <div class="container stats__grid">
+    <div class="stat">
+      <span class="stat__value">20+</span>
+      <span class="stat__label">Countries</span>
+    </div>
+    <div class="stat">
+      <span class="stat__value">300+</span>
+      <span class="stat__label">Teammates</span>
+    </div>
+    <div class="stat">
+      <span class="stat__value">50M+</span>
+      <span class="stat__label">Users served</span>
+    </div>
+    <div class="stat">
+      <span class="stat__value">A11y</span>
+      <span class="stat__label">Accessible by design</span>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<!-- <section class="filters" aria-labelledby="filter-title">
+  <div class="container">
+    <h2 id="filter-title" class="visually-hidden">Filter open roles</h2>
+    <form [formGroup]="filterForm" class="filters__form" (submit)="$event.preventDefault()">
+      <label class="field field--search">
+        <span class="field__label">Search</span>
+        <input formControlName="q" type="search" placeholder="Search roles, teams, locations" />
+      </label>
+
+      <label class="field">
+        <span class="field__label">Team</span>
+        <select formControlName="team">
+          <option value="">All teams</option>
+          <option *ngFor="let t of teams" [value]="t">{{ t }}</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Location</span>
+        <select formControlName="location">
+          <option value="">All locations</option>
+          <option *ngFor="let l of locations" [value]="l">{{ l }}</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Type</span>
+        <select formControlName="type">
+          <option value="">All types</option>
+          <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+        </select>
+      </label>
+
+      <div class="filters__actions">
+        <button type="button" class="btn btn--ghost" (click)="clearFilters()" [attr.aria-label]="'Clear filters'">Clear</button>
+      </div>
+    </form>
+  </div>
+</section> -->
+
+<!-- JOB LIST -->
+<!-- <section class="jobs" aria-labelledby="open-roles-title">
+  <div class="container">
+    <h2 id="open-roles-title">Open roles</h2>
+
+    <div *ngIf="filteredJobs.length === 0" class="empty" role="status" aria-live="polite">
+      <p>No roles match your filters. Try clearing filters or searching another keyword.</p>
+    </div>
+
+    <ul class="job-grid" *ngIf="filteredJobs.length > 0">
+      <li class="job-card" *ngFor="let job of filteredJobs; trackBy: trackById">
+        <div class="job-card__top">
+          <h3 class="job-card__title">{{ job.title }}</h3>
+          <div class="job-card__meta">
+            <span class="badge">{{ job.team }}</span>
+            <span class="dot"></span>
+            <span>{{ job.location }}</span>
+            <span class="dot"></span>
+            <span>{{ job.type }}</span>
+          </div>
+          <p class="job-card__desc">{{ job.description }}</p>
+        </div>
+
+        <div class="job-card__bottom">
+          <div class="job-card__posted">Posted: {{ job.postedOn | date: 'MMM d, y' }}</div>
+          <div class="job-card__actions">
+            <button class="btn" (click)="openApply(job)" [attr.aria-label]="'Apply to ' + job.title">
+              Apply now
+            </button>
+            <a
+              [routerLink]="['/careers', job.id]"
+              class="btn btn--ghost"
+              [attr.aria-label]="'View details for ' + job.title">
+              View details
+            </a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section> -->
+
+<!-- CULTURE / BENEFITS -->
+<section class="culture" aria-labelledby="culture-title">
+  <div class="container">
+    <h2 id="culture-title">Life at Opasbizz Infratech Pvt. Ltd.</h2>
+    <div class="culture__grid">
+      <article class="culture__card">
+        <h3>Global by default</h3>
+        <p>Work with teammates across time zones. Diverse perspectives power better products.</p>
+      </article>
+      <article class="culture__card">
+        <h3>Growth & learning</h3>
+        <p>Annual learning budget, mentorship, and clear growth frameworks for every role.</p>
+      </article>
+      <article class="culture__card">
+        <h3>Wellbeing first</h3>
+        <p>Flexible time off, mental health support, and inclusive benefits.</p>
+      </article>
+      <article class="culture__card">
+        <h3>Meaningful impact</h3>
+        <p>Ship products that expand access and opportunity for millions worldwide.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY MODAL -->
+<div
+  class="modal"
+  *ngIf="showApplyModal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="apply-title">
+  <div class="modal__backdrop" (click)="closeApply()" aria-hidden="true"></div>
+
+  <div class="modal__content" role="document">
+    <header class="modal__header">
+      <h3 id="apply-title">Apply for {{ selectedJob?.title }}</h3>
+      <button class="icon-btn" (click)="closeApply()" [attr.aria-label]="'Close apply form'">✕</button>
+    </header>
+
+    <form class="apply-form" (submit)="submitApplication($event)">
+      <div class="two-col">
+        <label class="field">
+          <span class="field__label">Full name</span>
+          <input required name="name" autocomplete="name" />
+        </label>
+        <label class="field">
+          <span class="field__label">Email</span>
+          <input required type="email" name="email" autocomplete="email" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="field__label">LinkedIn or portfolio</span>
+        <input name="portfolio" placeholder="https://…" />
+      </label>
+
+      <label class="field">
+        <span class="field__label">Cover letter</span>
+        <textarea name="cover" rows="5" placeholder="Tell us why you’re a great fit"></textarea>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Resume (URL)</span>
+        <input name="resume" placeholder="Link to PDF / Drive / Portfolio" />
+      </label>
+
+      <footer class="modal__footer">
+        <button type="button" class="btn btn--ghost" (click)="closeApply()">Cancel</button>
+        <button type="submit" class="btn">Submit application</button>
+      </footer>
+    </form>
+  </div>
+</div>

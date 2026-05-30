@@ -1,0 +1,189 @@
+/* Page */
+.register-container {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: clamp(16px, 3vw, 32px);
+  background: #ffffff;
+}
+
+/* Card */
+.form-wrapper {
+  width: min(980px, 100%);
+}
+
+.form-box {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .06);
+  padding: clamp(16px, 3vw, 28px);
+  color: #111827;
+}
+
+/* Typography */
+.heading-top {
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 700;
+  margin: 0 0 16px;
+  color: #0f172a;
+}
+
+.section-title {
+  margin: 20px 0 8px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* Grid */
+.row {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+
+  .field {
+    grid-column: span 6;
+  }
+
+  .field.wide {
+    grid-column: span 12;
+  }
+
+  @media (max-width: 900px) {
+
+    .field,
+    .field.wide {
+      grid-column: span 12;
+    }
+  }
+}
+
+/* Links & buttons */
+.btn-group {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.login-link {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+/* Yellow submit button */
+.yellow-btn.mat-mdc-raised-button {
+  --mdc-protected-button-container-color: #facc15;
+  --mdc-protected-button-label-text-color: #000000;
+}
+
+.yellow-btn.mat-mdc-raised-button:hover {
+  --mdc-protected-button-container-color: #eab308;
+}
+
+/* Errors */
+.agree-box {
+  margin-top: 8px;
+}
+
+.field.invalid .mdc-text-field--filled,
+.field.invalid .mdc-text-field {
+  outline: 2px solid #ef4444;
+  outline-offset: 0;
+  border-radius: 6px;
+}
+
+/* Keep inputs white */
+.mdc-text-field--filled {
+  background-color: #e70b0b !important;
+}
+
+/* Label/hints */
+.mdc-text-field .mdc-floating-label,
+.mat-mdc-form-field-hint,
+.mat-mdc-form-field-error {
+  color: #4b5563;
+}
+
+.mat-mdc-form-field-error {
+  color: #b91c1c;
+}
+
+/* Select trigger text */
+.mat-mdc-select .mdc-select__selected-text {
+  color: #111827;
+}
+.drop{
+  background-color:#eab308;
+}
+
+
+/* Password toggle icons */
+.icon-btn {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px;
+  margin-right: -4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-eye {
+  width: 22px;
+  height: 22px;
+  fill: #374151;
+  display: block;
+}
+
+.icon-monkey {
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Make dropdown panel background solid yellow */
+.yellow-panel {
+  background: #fde047 !important;       /* bright yellow */
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25) !important;
+  padding: 4px 0;
+  max-height: 320px !important;
+  overflow-y: auto !important;
+  color: #111827 !important;
+  z-index: 3000;
+}
+
+/* Options inside panel */
+.yellow-panel .mat-mdc-option {
+  background: #fde047 !important;      /* every option yellow base */
+  color: #111827 !important;
+  font-size: 14px;
+  padding: 10px 16px;
+}
+
+.yellow-panel .mat-mdc-option:hover {
+  background: #facc15 !important;      /* darker yellow on hover */
+}
+
+.yellow-panel .mat-mdc-option.mdc-list-item--selected {
+  background: #ffffff !important;      /* white for selected */
+  color: #000 !important;
+  font-weight: 600;
+}
+
+
+/* Focus ring */
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

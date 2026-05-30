@@ -1,0 +1,90 @@
+
+
+<header class="main-header" role="banner">
+  <!-- TOP BAR (kept outside header to preserve your layout) -->
+<div class="top-bar">
+  <div class="top-bar-content">
+    <address class="top-left" itemscope itemtype="https://schema.org/Organization">
+      <a
+        href="https://mail.google.com/mail/?view=cm&fs=1&to=info@opasinfra.com"
+        target="_blank" rel="noopener noreferrer"
+        itemprop="email"
+      >
+        <i class="fa fa-envelope"></i> info&#64;opasinfra.com
+      </a>
+      &nbsp;
+      <a href="tel:+9101204512832" itemprop="telephone">
+        <i class="fa fa-phone"></i>  (+012) 047-65578
+      </a>
+    </address>
+  </div>
+</div>
+  <div class="container">
+    <!-- LOGO -->
+    <div class="logo">
+      <a routerLink="/" (click)="closeMenu()">
+        <!-- CLS/LCP friendly: explicit size + priority -->
+        <img
+          src="assets/company_logo/opasbizz_logo.svg"
+          alt="Opas Bizz Logo"
+          width="180" height="48"
+          fetchpriority="high" decoding="async" loading="eager"
+        />
+      </a>
+    </div>
+
+    <!-- PRIMARY NAV -->
+    <nav
+      id="primary-nav"
+      class="nav"
+      role="navigation"
+      aria-label="Primary"
+      [class.open]="toggleMenu"
+    >
+      <!-- About -->
+      <div class="nav-item">
+        <a tabindex="0" aria-haspopup="true">About Us</a>
+        <div class="dropdown styled-dropdown">
+          <a routerLink="/about" (click)="closeMenu()">Our Company</a>
+          <a routerLink="/about/strength" (click)="closeMenu()">Our Strength</a>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="nav-item">
+        <a tabindex="0" aria-haspopup="true">Projects &amp; Services</a>
+        <div class="dropdown styled-dropdown">
+          <a routerLink="/projects/completed" (click)="closeMenu()">Completed</a>
+          <a routerLink="/projects/ongoing" (click)="closeMenu()">On Going</a>
+          <a routerLink="/projects/road" (click)="closeMenu()">Road &amp; Highways</a>
+          <a routerLink="/projects/bridge" (click)="closeMenu()">Bridge</a>
+          <a routerLink="/projects/building" (click)="closeMenu()">Building</a>
+        </div>
+      </div>
+
+      <!-- Direct links -->
+      <a routerLink="/events" (click)="closeMenu()">Events</a>
+      <a routerLink="/world-record" (click)="closeMenu()">World Record</a>
+      <a routerLink="/news-media" (click)="closeMenu()">News &amp; Media</a>
+      <a routerLink="/career" (click)="closeMenu()">Career</a>
+      <!-- <a routerLink="/certificates" (click)="closeMenu()">Certificates</a> -->
+      <a routerLink="/contact" (click)="closeMenu()">Contact Us</a>
+
+      <div class="nav-item">
+        <a class="contact-btn" routerLink="/login" (click)="closeMenu()">Join Us</a>
+      </div>
+    </nav>
+
+    <!-- MOBILE TOGGLE -->
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="toggleMenu = !toggleMenu"
+      aria-label="Toggle menu"
+      [attr.aria-controls]="'primary-nav'"
+      [attr.aria-expanded]="toggleMenu ? 'true' : 'false'"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>

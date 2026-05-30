@@ -1,0 +1,123 @@
+<!-- HERO / FEATURED -->
+<section class="hero" role="banner" aria-labelledby="heroTitle">
+  <div class="hero-media">
+    <img
+      [src]="selectedEvent().image"
+      [alt]="selectedEvent().title + ' banner'"
+      width="1600" height="560"
+      loading="eager" decoding="async"
+      class="hero-img" />
+  </div>
+
+  <header class="hero-content">
+    <h1 id="heroTitle">{{ selectedEvent().title }}</h1>
+    <p class="hero-sub">
+      {{ formatRange(selectedEvent().start, selectedEvent().end) }} ·
+      {{ selectedEvent().city }}, {{ selectedEvent().country }}
+    </p>
+
+    <dl class="specs" aria-label="Event summary">
+      <div><dt>Category</dt><dd>{{ selectedEvent().category }}</dd></div>
+      <div><dt>Venue</dt><dd>{{ selectedEvent().venue }}</dd></div>
+      <div><dt>Tags</dt><dd>{{ selectedEvent().tags.join(', ') }}</dd></div>
+    </dl>
+
+    <p class="desc">{{ selectedEvent().description }}</p>
+
+    <!-- <a *ngIf="selectedEvent().registerUrl"
+       class="cta"
+       [href]="selectedEvent().registerUrl"
+       target="_blank" rel="noopener noreferrer"
+       [attr.aria-label]="'Register for ' + selectedEvent().title">
+      Register Now
+    </a> -->
+  </header>
+</section>
+
+<!-- FILTERS -->
+<section class="filters" aria-label="Filters">
+  <div class="row">
+    <div class="field search">
+      <label for="q">Search</label>
+      <input
+        id="q"
+        type="search"
+        placeholder="Search events, cities, tags…"
+        #q
+        (input)="onSearch(q.value)"
+        [value]="query()" />
+    </div>
+
+    <div class="field">
+      <label for="cat">Category</label>
+      <select id="cat" #catSel (change)="onCategory(catSel.value)">
+        <option [selected]="category()==='All'">All</option>
+        <option [selected]="category()==='Conference'">Conference</option>
+        <option [selected]="category()==='Expo'">Expo</option>
+        <option [selected]="category()==='Webinar'">Webinar</option>
+        <option [selected]="category()==='Workshop'">Workshop</option>
+        <option [selected]="category()==='Summit'">Summit</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="yr">Year</label>
+      <select id="yr" #yrSel (change)="onYear(yrSel.value)">
+        <option *ngFor="let y of years()"
+                [value]="y"
+                [selected]="year()===y">{{ y }}</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS GRID -->
+<section class="section">
+  <h2>All Events</h2>
+  <div class="cards">
+    <article
+      *ngFor="let e of filteredEvents(); let i = index; trackBy: trackById"
+      class="card"
+      (click)="selectCard(i)"
+      tabindex="0"
+      (keydown.enter)="selectCard(i)"
+      role="button"
+      [attr.aria-label]="'Open ' + e.title">
+      <div class="cover">
+        <img
+          [src]="e.image"
+          [alt]="e.title + ' cover'"
+          width="480" height="300"
+          loading="lazy" decoding="async" />
+        <span class="badge">{{ e.category }}</span>
+      </div>
+      <div class="info">
+        <h3>{{ e.title }}</h3>
+        <p class="meta">
+          {{ formatRange(e.start, e.end) }} · {{ e.city }}
+        </p>
+        <p class="tags">{{ e.tags.join(' · ') }}</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- DETAILS & MAP -->
+<section class="section">
+  <h2>Event Details & Map</h2>
+  <div class="details">
+    <article class="about">
+      <h3>About this event</h3>
+      <p>{{ selectedEvent().description }}</p>
+    </article>
+
+    <aside class="map-wrap" aria-label="Event map">
+      <iframe
+        title="Event map"
+        [src]="safeMapUrl()"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        width="100%" height="360"></iframe>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+<!-- HERO -->
+<section class="hero" aria-label="Certificates hero">
+  <div class="hero-inner">
+    <h1>Certificates</h1>
+    <p>Official credentials of <strong>Opasbizz Infratech Pvt. Ltd.</strong> recognized by national and international authorities.</p>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol style="cursor: pointer;">
+    <li><a  routerLink="/" [attr.aria-label]="'Go to Home'">Home</a></li>
+    <li aria-current="page">Certificates</li>
+  </ol>
+</nav>
+
+<!-- GRID -->
+<section class="grid" aria-label="Certificate gallery">
+  <article class="card" *ngFor="let c of certificates; let i = index" tabindex="0">
+    <figure class="media aspect-a4">
+      <img
+        ngSrc="{{ c.src }}"
+        width="{{ c.width }}"
+        height="{{ c.height }}"
+        alt="{{ c.alt }}"
+        decoding="async"
+      />
+    </figure>
+    <div class="body">
+      <h2 class="title">{{ c.title }}</h2>
+      <p class="meta">
+        <span class="issuer">Issuer: {{ c.issuer }}</span>
+        <span class="dot" aria-hidden="true">•</span>
+        <span class="date">Issued: {{ c.issueDate }}</span>
+      </p>
+      <div class="actions">
+        <a
+          class="button ghost"
+          [href]="c.src"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="'Open ' + c.title + ' in a new tab'"
+          >View Full</a
+        >
+        <a
+          class="button"
+          [href]="c.src"
+          download
+          [attr.aria-label]="'Download ' + c.title"
+          >Download</a
+        >
+      </div>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,64 @@
+<h2>Upload image</h2>
+
+    <form (ngSubmit)="submit()" [formGroup]="form" enctype="multipart/form-data">
+      <div class="field">
+        <label>Title *</label>
+        <input type="text" formControlName="title" required />
+      </div>
+
+      <div class="field">
+        <label>Description</label>
+        <textarea formControlName="description" rows="3"></textarea>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Tags (comma-separated)</label>
+          <input type="text" formControlName="tags" placeholder="home,hero,banner" />
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <input type="text" formControlName="category" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Image *</label>
+        <input type="file" (change)="onFileChange($event)" accept="image/*" required />
+      </div>
+
+      <div *ngIf="previewUrl" class="preview">
+        <img [src]="previewUrl" alt="preview" />
+      </div>
+
+      <button type="submit" [disabled]="uploading || form.invalid">Upload</button>
+
+      <div *ngIf="uploading" class="progress">
+        Uploading… {{progress}}%
+        <div class="bar"><div class="fill" [style.width.%]="progress"></div></div>
+      </div>
+    </form>
+
+    <hr />
+
+    <h2>Library</h2>
+
+    <div class="toolbar">
+      <input [(ngModel)]="q" (keyup.enter)="onSearch()" placeholder="Search title/tags/category" />
+      <button (click)="onSearch()">Search</button>
+    </div>
+
+   <div class="grid">
+  <div class="card" *ngFor="let it of items">
+    <img *ngIf="it.file?.url" [src]="it.file.url" [alt]="it.title" width="100%" />
+    <div class="title">{{ it.title }}</div>
+    <div class="meta">
+      <span>{{ it.category }}</span>
+      <span>{{ it.tags?.join(', ') }}</span>
+    </div>
+    <div class="actions">
+      <a *ngIf="it.file?.url" [href]="it.file.url" target="_blank" rel="noopener">Open</a>
+      <button (click)="del(it._id)">Delete</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,184 @@
+<div class="register-container">
+  <div class="form-wrapper">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="form-box" novalidate>
+      <h1 class="heading-top">Vendor Registration</h1>
+
+      <!-- Contact -->
+      <div class="row">
+        <mat-form-field appearance="fill" class="field" [ngClass]="{ 'invalid': isInvalid('firstName') }">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="firstName" required autocomplete="given-name" />
+          <mat-error *ngIf="isInvalid('firstName')">First name is required.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="field" [ngClass]="{ 'invalid': isInvalid('lastName') }">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="lastName" required autocomplete="family-name" />
+          <mat-error *ngIf="isInvalid('lastName')">Last name is required.</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <mat-form-field appearance="fill" class="field" [ngClass]="{ 'invalid': isInvalid('phone') }">
+          <mat-label>Mobile Number</mat-label>
+          <input matInput formControlName="phone" required inputmode="numeric" autocomplete="tel-national" />
+          <mat-hint align="end">India: 10 digits</mat-hint>
+          <mat-error *ngIf="isInvalid('phone')">Enter a valid mobile number.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="field" [ngClass]="{ 'invalid': isInvalid('email') }">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" required autocomplete="email" inputmode="email" />
+          <mat-error *ngIf="isInvalid('email')">Enter a valid email.</mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- DROPDOWNS (panelClass = yellow-panel) -->
+      <div class="row">
+        <!-- Country -->
+        <mat-form-field appearance="fill" class="field" [ngClass]="{ 'invalid': isInvalid('country') }">
+          <mat-label>Country</mat-label>
+          <mat-select formControlName="country" required panelClass="yellow-panel" [disableOptionCentering]="true">
+            <mat-option value="India">India</mat-option>
+            <mat-option value="United States">United States</mat-option>
+            <mat-option value="Bangladesh">Bangladesh</mat-option>
+          </mat-select>
+          <mat-error *ngIf="isInvalid('country')">Select a country.</mat-error>
+        </mat-form-field>
+
+        <!-- Account Type -->
+        <mat-form-field appearance="fill" class="field" [ngClass]="{ 'invalid': isInvalid('role') }">
+          <mat-label>Account Type</mat-label>
+          <mat-select formControlName="role" required panelClass="yellow-panel" [disableOptionCentering]="true">
+            <mat-option value="vendor">Vendor</mat-option>
+            <mat-option value="buyer">Buyer</mat-option>
+            <mat-option value="supplier">Supplier</mat-option>
+          </mat-select>
+          <mat-error *ngIf="isInvalid('role')">Select account type.</mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Company -->
+      <div class="section-title">Company Details</div>
+      <div class="row">
+        <mat-form-field appearance="fill" class="field" [ngClass]="{ 'invalid': isInvalid('companyName') }">
+          <mat-label>Company / Firm Name</mat-label>
+          <input matInput formControlName="companyName" required autocomplete="organization" />
+          <mat-error *ngIf="isInvalid('companyName')">Company name is required.</mat-error>
+        </mat-form-field>
+
+        <!-- Company Type -->
+        <mat-form-field appearance="fill" class="field">
+          <mat-label>Company Type</mat-label>
+          <mat-select formControlName="companyType" panelClass="yellow-panel"  [disableOptionCentering]="true">
+            <mat-option class="drop" value="proprietorship">Proprietorship</mat-option>
+            <mat-option class="drop" value="partnership">Partnership</mat-option>
+            <mat-option class="drop" value="pvtltd">Private Limited</mat-option>
+            <mat-option class="drop" value="llp">LLP</mat-option>
+            <mat-option class="drop" value="other">Other</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <mat-form-field appearance="fill" class="field" [ngClass]="{ 'invalid': isInvalid('gst') }">
+          <mat-label>GST Number</mat-label>
+          <input matInput formControlName="gst" required autocapitalize="characters" />
+          <mat-error *ngIf="isInvalid('gst')">Enter a valid GSTIN (e.g., 22AAAAA0000A1Z5).</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="field">
+          <mat-label>PAN</mat-label>
+          <input matInput formControlName="pan" autocapitalize="characters" />
+        </mat-form-field>
+      </div>
+
+      <!-- Address -->
+      <div class="section-title">Business Address</div>
+      <div class="row">
+        <mat-form-field appearance="fill" class="field wide">
+          <mat-label>Address Line</mat-label>
+          <input matInput formControlName="addressLine" required autocomplete="street-address" />
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="fill" class="field">
+          <mat-label>City</mat-label>
+          <input matInput formControlName="city" required autocomplete="address-level2" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="field">
+          <mat-label>State</mat-label>
+          <input matInput formControlName="state" required autocomplete="address-level1" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="field">
+          <mat-label>Pincode</mat-label>
+          <input matInput formControlName="pincode" inputmode="numeric" required autocomplete="postal-code" />
+        </mat-form-field>
+      </div>
+
+      <!-- Passwords -->
+      <div class="section-title">Set Password</div>
+      <div class="row">
+        <mat-form-field appearance="fill" class="field" [ngClass]="{ 'invalid': isInvalid('password') }">
+          <mat-label>Password</mat-label>
+          <input matInput [type]="showPassword ? 'text' : 'password'" formControlName="password"
+                 required autocomplete="new-password" />
+          <button type="button" class="icon-btn" matSuffix
+                  (click)="togglePassword()"
+                  [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+            <ng-container *ngIf="showPassword; else eyeIcon">
+              <span class="icon-monkey" aria-hidden="true">🙈</span>
+            </ng-container>
+            <ng-template #eyeIcon>
+              <svg class="icon-eye" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5c-5 0-9 4-10 7 1 3 5 7 10 7s9-4 10-7c-1-3-5-7-10-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/>
+                <circle cx="12" cy="12" r="2.5"/>
+              </svg>
+            </ng-template>
+          </button>
+          <mat-error *ngIf="isInvalid('password')">Min 8 chars with letters & numbers.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="field"
+          [ngClass]="{ 'invalid': isInvalid('confirmPassword') || registerForm.hasError('mismatch') }">
+          <mat-label>Confirm Password</mat-label>
+          <input matInput [type]="showConfirmPassword ? 'text' : 'password'"
+                 formControlName="confirmPassword" required autocomplete="new-password" />
+          <button type="button" class="icon-btn" matSuffix
+                  (click)="toggleConfirm()"
+                  [attr.aria-label]="showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'">
+            <ng-container *ngIf="showConfirmPassword; else eyeIcon2">
+              <span class="icon-monkey" aria-hidden="true">🙈</span>
+            </ng-container>
+            <ng-template #eyeIcon2>
+              <svg class="icon-eye" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5c-5 0-9 4-10 7 1 3 5 7 10 7s9-4 10-7c-1-3-5-7-10-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/>
+                <circle cx="12" cy="12" r="2.5"/>
+              </svg>
+            </ng-template>
+          </button>
+          <mat-error *ngIf="registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched">
+            Passwords do not match.
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Agree -->
+      <mat-checkbox formControlName="agree" class="agree-box" required>
+        I agree to the Terms & Privacy Policy
+      </mat-checkbox>
+      <mat-error *ngIf="isInvalid('agree')">You must agree before submitting.</mat-error>
+
+      <!-- Submit -->
+      <div class="btn-group">
+        <button mat-raised-button color="primary" type="submit"
+                [disabled]="registerForm.invalid" class="yellow-btn">
+          Create Vendor Account
+        </button>
+        <a routerLink="/login" class="login-link">Already have an account? Sign In</a>
+      </div>
+    </form>
+  </div>
+</div>
