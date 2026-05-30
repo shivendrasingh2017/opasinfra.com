@@ -1,0 +1,1 @@
+import{Eb as s,Fb as o,Zb as i,mb as n}from"./chunk-6GFYASFL.js";var c=class t{static \u0275fac=function(e){return new(e||t)};static \u0275cmp=n({type:t,selectors:[["app-services"]],decls:2,vars:0,template:function(e,r){e&1&&(s(0,"p"),i(1,"services works!"),o())},encapsulation:2})};export{c as ServicesComponent};
